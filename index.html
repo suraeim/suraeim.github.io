@@ -296,6 +296,20 @@
         opacity: 1;
       }
 
+      /* ===== Download Tab Style ===== */
+      .tab.download-tab {
+        color: var(--teal) !important;
+      }
+
+      .tab.download-tab:hover {
+        background: var(--bg-hover);
+        color: var(--teal) !important;
+      }
+
+      .tab.download-tab .close-btn {
+        color: var(--text-muted);
+      }
+
       /* ===== Content ===== */
       .content {
         flex: 1;
@@ -369,35 +383,6 @@
         margin-bottom: 4px;
       }
 
-      .content .code-block {
-        background: var(--code-bg);
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
-        padding: 14px 18px;
-        font-family: "Consolas", "Monaco", monospace;
-        font-size: 13px;
-        color: var(--teal);
-        margin: 12px 0 16px 0;
-        overflow-x: auto;
-        position: relative;
-      }
-
-      .content .code-block .comment {
-        color: var(--text-muted);
-      }
-
-      .content .code-block .string {
-        color: var(--pink);
-      }
-
-      .content .code-block .keyword {
-        color: #c586c0;
-      }
-
-      .content .code-block .function {
-        color: #dcdcaa;
-      }
-
       /* ===== Profile ===== */
       .profile-wrap {
         display: flex;
@@ -420,6 +405,14 @@
         font-weight: 600;
         flex-shrink: 0;
         box-shadow: 0 4px 20px rgba(255, 107, 157, 0.2);
+        overflow: hidden;
+      }
+
+      .profile-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
       }
 
       .profile-info {
@@ -442,6 +435,57 @@
       .profile-info a:hover {
         color: var(--pink);
         text-decoration: underline;
+      }
+
+      /* ===== Download Button in About ===== */
+      .download-btn-wrap {
+        margin: 16px 0;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .download-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--pink);
+        color: white;
+        padding: 10px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+        transition: all 0.2s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .download-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+        color: white;
+      }
+
+      .download-btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--bg-secondary);
+        color: var(--text-secondary);
+        padding: 10px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+        border: 1px solid var(--border-color);
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+
+      .download-btn-outline:hover {
+        border-color: var(--teal);
+        color: var(--text-primary);
       }
 
       /* ===== Skills ===== */
@@ -629,6 +673,9 @@
         .titlebar-title {
           font-size: 11px;
         }
+        .download-btn-wrap {
+          justify-content: center;
+        }
       }
 
       @media (max-width: 480px) {
@@ -655,6 +702,13 @@
         .tab {
           padding: 6px 10px;
           font-size: 11px;
+        }
+        .download-btn,
+        .download-btn-outline {
+          padding: 8px 16px;
+          font-size: 12px;
+          width: 100%;
+          justify-content: center;
         }
       }
 
@@ -692,6 +746,19 @@
         50% {
           opacity: 0;
         }
+      }
+
+      /* ===== Download flash effect ===== */
+      .tab.downloading {
+        color: #27c93f !important;
+        transition: color 0.3s;
+      }
+      #cvSidebarItem {
+        display: none;
+        /* بعدا اگر خواستم فعالش میکنم، فعلا دوسش ندارم */
+        background-color: #ff6b9d;
+        border-radius: 5px;
+        color: white !important;
       }
     </style>
   </head>
@@ -736,27 +803,33 @@
             <span class="icon">📄</span>
             <span class="file-name">experience.md</span>
           </div>
-          <div class="file-item" data-file="projects">
+          <div class="file-item" data-file="languages">
             <span class="icon">📄</span>
-            <span class="file-name">projects.md</span>
+            <span class="file-name">languages.md</span>
           </div>
           <div class="file-item" data-file="achievements">
-            <span class="icon">🏆</span>
+            <span class="icon">📄</span>
             <span class="file-name">achievements.md</span>
           </div>
           <div class="file-item" data-file="articles">
-            <span class="icon">📝</span>
+            <span class="icon">📄</span>
             <span class="file-name">articles.md</span>
-            <span class="badge">3</span>
           </div>
           <div class="file-item" data-file="books">
-            <span class="icon">📚</span>
+            <span class="icon">📄</span>
             <span class="file-name">books.md</span>
           </div>
           <div class="sidebar-divider"></div>
           <div class="file-item" data-file="contact">
             <span class="icon">📧</span>
             <span class="file-name">contact.md</span>
+          </div>
+          <!-- ===== NEW: CV Download in Sidebar ===== -->
+          <div class="sidebar-divider"></div>
+          <div class="file-item" id="cvSidebarItem" style="color: var(--teal)">
+            <span class="icon">📄</span>
+            <span class="file-name">CV.pdf</span>
+            <span class="badge" style="background: var(--teal)">⬇</span>
           </div>
         </div>
       </div>
@@ -768,6 +841,11 @@
           <div class="tab active" data-file="about">
             📄 about.md
             <span class="close-btn">✕</span>
+          </div>
+          <!-- ===== NEW: CV Download Tab ===== -->
+          <div class="tab download-tab" id="cvTab">
+            📄 CV.pdf
+            <span class="close-btn" id="cvCloseBtn">✕</span>
           </div>
         </div>
 
@@ -787,6 +865,19 @@
         >
         <span>⚡ 0 errors</span>
         <span>🔍 UTF-8</span>
+        <!-- ===== NEW: CV link in status bar ===== -->
+        <span
+          id="statusCvLink"
+          style="
+            cursor: pointer;
+            color: var(--teal);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+          "
+        >
+          📄 CV
+        </span>
       </div>
       <div class="status-right">
         <span>👤 Zahra Ghorbani</span>
@@ -802,466 +893,387 @@
         // ===== DATA =====
         const data = {
           about: `
-                    <div class="profile-wrap">
-                        <div class="profile-avatar">👩‍💻</div>
-                        <div class="profile-info">
-                            <h1>Zahra <span class="highlight">Ghorbani</span></h1>
-                            <div class="tagline">B.Sc. Computer Engineering · <a href="https://share.google/IPZZlZskXybFgF00g" target="_blank" style="color:var(--teal);">IAU Iran</a></div>
-                            <p>
-    
-    Computer engineering graduate with a strong interest in artificial intelligence and intelligent systems, 
-    particularly in computer vision, medical AI, and autonomous technologies.
-</p>
-
-<p>
-    Experienced in approaching complex problems with analytical thinking and a focus on practical, real-world impact. 
-    Continuously engaged in developing technical skills and exploring research-oriented opportunities in computer science.
-</p>
-                            <div class="code-block">
-                                <span class="comment">// My philosophy</span><br>
-                                <span class="keyword">while</span> (alive) {<br>
-                                &nbsp;&nbsp;<span class="keyword">try</span> { build.something(<span class="string">"meaningful"</span>); }<br>
-                                &nbsp;&nbsp;<span class="keyword">catch</span> (error) { learn.from(error); }<br>
-                                &nbsp;&nbsp;<span class="keyword">finally</span> { keep.growing(); }<br>
-                                }
-                            </div>
-                        </div>
-                    </div>
-                `,
+                          <div class="profile-wrap" style="border-radius:100%">
+                              <div class="profile-avatar"><img src="profile.jpg" alt="Zahra Ghorbani"></div>
+                              <div class="profile-info">
+                                  <h1>Zahra <span class="highlight">Ghorbani</span></h1>
+                                  <div class="tagline">B.Sc. Computer Engineering · <a href="https://share.google/IPZZlZskXybFgF00g" target="_blank" style="color:var(--teal);">IAU Iran</a></div>
+                                  
+                                  <!-- ===== NEW: Download buttons in About ===== -->
+                                  <div class="download-btn-wrap">
+                                      <button class="download-btn" id="downloadCvBtn">
+                                          <span>📄</span> Download CV (PDF)
+                                      </button>
+                                      
+                                  </div>
+                                  
+                                  <p>
+          I am a Computer Engineering graduate with a strong interest in Artificial Intelligence and intelligent systems. During my studies and personal projects, I explored areas such as Computer Vision, Medical AI, and Autonomous Systems, gaining hands-on experience with deep learning frameworks and AI development tools. <br><br>
+      I enjoy learning new technologies, building practical projects, and continuously expanding my knowledge. I am currently seeking research opportunities where I can develop my skills further and contribute to meaningful AI research.
+      </p>
+                              </div>
+                          </div>
+                      `,
 
           education: `
-                    <h1>🎓 Education</h1>
-                    <div class="subtitle">Where I learned to turn ideas into code</div>
+                          <h1>🎓 Education</h1>
+                          <div class="subtitle">Where I learned to turn ideas into code</div>
 
-                    <div class="card">
-                        <div class="card-title">🎓 B.Sc. in Computer Engineering</div>
-                        <div class="card-meta">Islamic Azad University (IAU), Rudehen · 2021 – 2025</div>
-                        <div class="card-desc">
-                            <strong>GPA:</strong> 17.72/20<br>
-                            <strong>Senior Project:</strong> Disease detection model using AI
-                        </div>
-                        <div class="tags">
-                            <span>GPA: 17.72/20</span>
-                            <span>Disease Detection</span>
-                            <span>AI</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title">🎓 SungKyunKwan University ISS</div>
+                              <div class="card-meta">2026 (June ~ July)</div>
+                              <div class="card-desc">
+                                  Participated in the International Summer Semester to strengthen my academic background in
+                                  my major and experience studying in an international university environment.
+                                  <div class="tags">
+                                  <span>International Program</span>
+                                  <span>Academic Exchange</span>
+                                  <span>Global Collaboration</span>
+                              </div>
+                              </div>
 
-                    <div class="card">
-                        <div class="card-title">🏫 High School Diploma · NODET</div>
-                        <div class="card-meta">National Organization for Development of Exceptional Talents (SAMPAD) · 2017 – 2020</div>
-                        <div class="card-desc">
-                            Gifted students program with focus on mathematics, physics, and computer science.
-                        </div>
-                        <div class="tags">
-                            <span>NODET</span>
-                            <span>SAMPAD</span>
-                            <span>Exceptional Talents</span>
-                        </div>
-                    </div>
+                          </div>
 
-                    <div class="code-block">
-                        <span class="comment">// What I studied deeply</span><br>
-                        <span class="keyword">const</span> courses = [<span class="string">"AI"</span>, <span class="string">"ML"</span>, <span class="string">"CV"</span>, <span class="string">"Algorithms"</span>, <span class="string">"Database"</span>];<br>
-                        <span class="keyword">const</span> favorite = <span class="string">"🧠 AI & Healthcare"</span>;
-                    </div>
-                `,
+                          <div class="card">
+                              <div class="card-title">🎓 B.Sc. in Computer Engineering</div>
+                              <div class="card-meta">Islamic Azad University (IAU), Rudehen · 2021 – 2025</div>
+                              <div class="card-desc">
+                                  <strong>GPA:</strong> 17.72/20<br>
+                                  <strong>Senior Project:</strong> Disease detection model using AI
+                                  <div style="display:inline" class="tags">
+                                    <span>
+                                      <a style="text-decoration:none; color:yellow" href="https://github.com/suraeim/driver-eye-monitor">tap to see</a>
+                                    </span>
+                                  </div>
+                                  <div class="tags">
+                                  <span>Top 5</span>
+                                  <span>Member of the Scientific Association</span>
+                              </div>
+                              </div>
+
+                          </div>
+
+                          <div class="card">
+                              <div class="card-title">🏫 High School Diploma · NODET</div>
+                              <div class="card-meta">A selective public school system in Iran with competitive entrance examinations · 2014 – 2020</div>
+                              <div class="card-desc">
+      My academic journey began with a mathematics-focused curriculum in middle school, followed by the Science track in high school. This combination strengthened both my analytical thinking and curiosity about scientific problem-solving, which eventually led me to pursue Computer Engineering and develop a strong interest in Artificial Intelligence.                        </div>
+
+                          </div>
+
+
+                      `,
 
           skills: `
-                    <h1>⚡ Skills</h1>
-                    <div class="subtitle">Technical & professional abilities</div>
+                          <h1>⚡ Skills</h1>
+                          <div class="subtitle">Technical & professional abilities</div>
 
-                    <div class="skill-section">
-                        <h3>💻 Hard Skills</h3>
-                        <div class="skill-bar">
-                            <div class="skill-label"><span>Python</span><span>80%</span></div>
-                            <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-label"><span>JavaScript</span><span>70%</span></div>
-                            <div class="skill-track"><div class="skill-fill" style="width:70%"></div></div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-label"><span>HTML / CSS / React</span><span>70%</span></div>
-                            <div class="skill-track"><div class="skill-fill" style="width:70%"></div></div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-label"><span>Machine Learning / Deep Learning</span><span>20%</span></div>
-                            <div class="skill-track"><div class="skill-fill" style="width:20%"></div></div>
-                        </div>
-                    </div>
+                          <div class="skill-section">
+                              <h3>💻 Hard Skills</h3>
+                              <div class="skill-bar">
+                                  <div class="skill-label"><span>Python</span><span>80%</span></div>
+                                  <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+                              </div>
+                              <div class="skill-bar">
+                                  <div class="skill-label"><span>JavaScript</span><span>70%</span></div>
+                                  <div class="skill-track"><div class="skill-fill" style="width:70%"></div></div>
+                              </div>
+                              <div class="skill-bar">
+                                  <div class="skill-label"><span>HTML / CSS / React</span><span>70%</span></div>
+                                  <div class="skill-track"><div class="skill-fill" style="width:70%"></div></div>
+                              </div>
+                              <div class="skill-bar">
+                                  <div class="skill-label"><span>Machine Learning / Deep Learning</span><span>20%</span></div>
+                                  <div class="skill-track"><div class="skill-fill" style="width:20%"></div></div>
+                              </div>
+                          </div>
 
-                    <div class="skill-section">
-                        <h3>🤝 Soft Skills</h3>
-                        <div class="skill-bar">
-                            <div class="skill-label"><span>Teaching & Mentorship</span><span>90%</span></div>
-                            <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-label"><span>Leadership</span><span>85%</span></div>
-                            <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-label"><span>Communication</span><span>80%</span></div>
-                            <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-label"><span>Problem Solving</span><span>85%</span></div>
-                            <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-label"><span>Teamwork</span><span>80%</span></div>
-                            <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
-                        </div>
-                    </div>
+                          <div class="skill-section">
+                              <h3>🤝 Soft Skills</h3>
+                              <div class="skill-bar">
+                                  <div class="skill-label"><span>Teaching & Mentorship</span><span>90%</span></div>
+                                  <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
+                              </div>
+                              <div class="skill-bar">
+                                  <div class="skill-label"><span>Leadership</span><span>85%</span></div>
+                                  <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+                              </div>
+                              <div class="skill-bar">
+                                  <div class="skill-label"><span>Communication</span><span>80%</span></div>
+                                  <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+                              </div>
+                              <div class="skill-bar">
+                                  <div class="skill-label"><span>Problem Solving</span><span>85%</span></div>
+                                  <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+                              </div>
+                              <div class="skill-bar">
+                                  <div class="skill-label"><span>Teamwork</span><span>80%</span></div>
+                                  <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+                              </div>
+                          </div>
 
-                    <div class="code-block">
-                        <span class="comment">// My skill stack</span><br>
-                        <span class="keyword">const</span> skills = {<br>
-                        &nbsp;&nbsp;hard: [<span class="string">"Python"</span>, <span class="string">"JS"</span>, <span class="string">"React"</span>, <span class="string">"ML"</span>],<br>
-                        &nbsp;&nbsp;soft: [<span class="string">"Teaching"</span>, <span class="string">"Leadership"</span>, <span class="string">"Communication"</span>]<br>
-                        };
-                    </div>
-                `,
+
+                      `,
 
           experience: `
-                    <h1>💼 Experience</h1>
-                    <div class="subtitle">Where I've applied my skills</div>
+                          <h1>💼 Experience</h1>
+                          <div class="subtitle">Where I've applied my skills</div>
 
-                    <div class="card">
-                        <div class="card-title">🚀 Founder of NiBepeu</div>
-                        <div class="card-meta">2024 – Present</div>
-                        <div class="card-desc">
-                            A stress-free learning platform with a friendly environment. Managed classes and instructors, 
-                            created employment for Iranian female students as part-time online teachers. 
-                            NiBepeu aims to develop AI teaching assistants for students in the future. 
-                            <strong style="color:var(--pink);">Startup ~ launching soon!</strong>
-                        </div>
-                        <div class="tags">
-                            <span>Leadership & Management</span>
-                            <span>Teaching</span>
-                            <span>Startup</span>
-                            <span>AI</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title" style="display:inline">🩷 Founder of NiBepeu</div>
+                              <div style="display:inline" class="tags">
+                                    <span>
+                                      <a style="text-decoration:none; color:yellow" href="https://nibepeu.com">tap to see</a>
+                                    </span>
+                                  </div>
+                              <div class="card-meta">www.nibepeu.com · 2024 – Present</div>
+                              <div class="card-desc">
+      Founded NiBepeu, an online education platform dedicated to creating a supportive and accessible
+      learning environment. In addition to teaching, I oversee instructor recruitment
+      and coordination, monitor course quality, provide academic and study-abroad consultation,
+      and manage the platform's day-to-day operations. My long-term vision is to integrate
+       AI-powered learning assistants into the platform to enhance personalized education.
+                              </div>
+                              <div class="tags">
+                                  <span>Leadership & Management</span>
+                                  <span>Teaching</span>
+                                  <span>Startup</span>
+                              </div>
+                          </div>
 
-                    <div class="card">
-                        <div class="card-title">🧑‍🏫 Technical Instructor — Technical & Vocational Organization</div>
-                        <div class="card-meta">2020 – Present</div>
-                        <div class="card-desc">
-                            Teaching Python, Scratch, Photoshop for children, and ICDL courses.
-                        </div>
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>Scratch</span>
-                            <span>Photoshop</span>
-                            <span>ICDL</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title">🧑‍🏫 Technical Instructor · Technical & Vocational Organization</div>
+                              <div class="card-meta">2020 – Present</div>
+                              <div class="card-desc">
+                                  Teaching Python, Scratch, Photoshop for children, and ICDL courses.
+                              </div>
+                              <div class="tags">
+                                  <span>Python</span>
+                                  <span>Scratch</span>
+                                  <span>Photoshop</span>
+                                  <span>ICDL</span>
+                              </div>
+                          </div>
 
-                    <div class="card">
-                        <div class="card-title">💻 Frontend Intern — Pardis Technology Park</div>
-                        <div class="card-meta">2023</div>
-                        <div class="card-desc">
-                            Built an educational platform for students to learn and compete together. 
-                            Worked on frontend development and UI/UX design.
-                        </div>
-                        <div class="tags">
-                            <span>HTML/CC/JS</span>
-                            <span>UI/UX</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title" style="display:inline">💻 Frontend Intern · Pardis Technology Park</div>
+                               <div style="display:inline" class="tags">
+                                    <span>
+                                      <a style="text-decoration:none; color:yellow" href="https://uslink.ir/book/grade">tap to see</a>
+                                    </span>
+                                  </div>
+                              <div class="card-meta">2023</div>
+                              <div class="card-desc">
+                                  Designed and implemented the frontend of a mobile-first educational web application using HTML, CSS, and JavaScript. Created the user
+                                  interface and user experience to support interactive learning and student engagement.
+                              </div>
+                              <div class="tags">
+                                  <span>HTML/CC/JS</span>
+                                  <span>UI/UX</span>
+                              </div>
+                          </div>
 
-                    <div class="card">
-                        <div class="card-title">📚 Research Skills Teacher — High School</div>
-                        <div class="card-meta">2022</div>
-                        <div class="card-desc">
-                            Taught research skills and academic review writing to high school students.
-                        </div>
-                        <div class="tags">
-                            <span>Research</span>
-                            <span>Academic Writing</span>
-                            <span>Mentorship</span>
-                        </div>
-                    </div>
+                      `,
 
-                    <div class="code-block">
-                        <span class="comment">// Experience in code</span><br>
-                        <span class="keyword">while</span> (learning) {<br>
-                        &nbsp;&nbsp;code.write(<span class="string">"🚀 building & teaching"</span>);<br>
-                        &nbsp;&nbsp;experience++;<br>
-                        }
-                    </div>
-                `,
+          languages: `
+                          <h1>🌎 languages</h1>
+                          <div class="subtitle">The languages I know</div>
 
-          projects: `
-                    <h1>🚀 Projects</h1>
-                    <div class="subtitle">Things I've built (and proud of)</div>
+                          <div class="card">
+                              <div class="card-title">Persian</div>
+                              <div class="card-meta">Native</div>
+                          </div>
 
-                    <div class="card">
-                        <div class="card-title">🦷 AI Dental Disease Detection (In Development)</div>
-                        <div class="card-meta">2026 · In Progress</div>
-                        <div class="card-desc">
-                            An AI model that analyzes dental X-rays to detect diseases and conditions. 
-                            Features a chat interface for patient interaction and Q&A.
-                            <strong style="color:var(--pink);"> Coming soon!</strong>
-                        </div>
-                        <div class="tags">
-                            <span>Deep Learning</span>
-                            <span>Healthcare</span>
-                            <span>Computer Vision</span>
-                            <span>Chatbot</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title">Korean (TOPIK results pending)</div>
+                              <div class="card-meta">Upper-Intermediate</div>
+                              <div class="card-desc">Level: TOPIK 4</div>
+                              <div class="card-desc">Completed Korean Language Program at King Sejong Institute, Tehran</div>
+                          </div>
 
-                    <div class="card">
-                        <div class="card-title">📄 Online Resume & Portfolio</div>
-                        <div class="card-meta">Frontend · JavaScript · 2025</div>
-                        <div class="card-desc">
-                            The very page you're viewing right now! A VSCode-style resume with dark/light mode, 
-                            file explorer, and creative coding aesthetics.
-                        </div>
-                        <div class="tags">
-                            <span>HTML/CSS</span>
-                            <span>JavaScript</span>
-                            <span>VSCode Style</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title">English󠁧󠁢󠁥</div>
+                              <div class="card-meta">Professional Working Proficiency</div>
+                              <div class="card-desc">Level: B2</div>
+                          </div>
 
-                    <div class="card">
-                        <div class="card-title">📚 Barcode-Based Educational Platform</div>
-                        <div class="card-meta">Frontend · UI/UX · 2023 · Pardis Technology Park Internship</div>
-                        <div class="card-desc">
-                            Students scan barcodes from Iranian textbooks to access educational courses, 
-                            track study hours, and view peer reports for friendly competition.
-                        </div>
-                        <div class="tags">
-                            <span>React</span>
-                            <span>UI/UX</span>
-                            <span>EdTech</span>
-                            <span>Barcode</span>
-                        </div>
-                    </div>
-
-                    <div class="code-block">
-                        <span class="comment">// My project philosophy</span><br>
-                        <span class="keyword">const</span> projects = [<br>
-                        &nbsp;&nbsp;{ name: <span class="string">"AI Healthcare"</span>, status: <span class="string">"🚧 in progress"</span> },<br>
-                        &nbsp;&nbsp;{ name: <span class="string">"Resume"</span>, status: <span class="string">"✅ live"</span> },<br>
-                        &nbsp;&nbsp;{ name: <span class="string">"EdTech"</span>, status: <span class="string">"✅ built"</span> }<br>
-                        ];
-                    </div>
-                `,
+                      `,
 
           achievements: `
-                    <h1>🏆 Achievements</h1>
-                    <div class="subtitle">Recognition & milestones</div>
+                          <h1>🏆 Achievements</h1>
+                          <div class="subtitle">Recognition & milestones</div>
 
-                    <div class="card">
-                        <div class="card-title">🇰🇷 KAIST EE CAMP 2025</div>
-                        <div class="card-meta">KAIST, South Korea · 2025</div>
-                        <div class="card-desc">
-                            Invited to participate in the KAIST Electrical Engineering Camp. 
-                            This short-term program gave me a long-term vision for my academic journey. 
-                            I had the honor of visiting KAIST, exploring academic community in Korea, 
-                            touring laboratories, and learning about cutting-edge research projects.
-                        </div>
-                        <div class="tags">
-                            <span>KAIST</span>
-                            <span>Academic</span>
-                            <span>Research</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title">🇰🇷 KAIST EE CAMP 2025</div>
+                              <div class="card-meta">KAIST, South Korea · 2025</div>
+                              <div class="card-desc">
+                                  Invited to participate in the KAIST Electrical Engineering Camp.
+                                  This short-term program gave me a long-term vision for my academic journey.
+                                  I had the honor of visiting KAIST, exploring academic community in Korea,
+                                  touring laboratories, and learning about cutting-edge research projects.
+                              </div>
+                              <div class="tags">
+                                  <span>KAIST</span>
+                                  <span>Academic</span>
+                                  <span>Research</span>
+                              </div>
+                          </div>
 
-                    <div class="card">
-                        <div class="card-title">🇰🇷 Sejong Language Scholarship</div>
-                        <div class="card-meta">Sejong Institute · Tehran · 2023</div>
-                        <div class="card-desc">
-                            Received a full scholarship to learn Korean at the Sejong Institute, 
-                            hosted at the Korean Embassy in Iran. Studied Korean in a semi-native 
-                            environment.
-                        </div>
-                        <div class="tags">
-                            <span>Korean</span>
-                            <span>Scholarship</span>
-                            <span>Cultural</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title">🇰🇷 Sejong Language Scholarship</div>
+                              <div class="card-meta">Sejong Institute · Tehran · 2023</div>
+                              <div class="card-desc">
+                                  Received a full scholarship to learn Korean at the Sejong Institute,
+                                  hosted at the Korean Embassy in Iran. Studied Korean in a semi-native
+                                  environment.
+                              </div>
+                              <div class="tags">
+                                  <span>Korean</span>
+                                  <span>Scholarship</span>
+                                  <span>Cultural</span>
+                              </div>
+                          </div>
 
-                    <div class="card">
-                        <div class="card-title">🏛️ Active Member — IAU Rudehen Scientific Association</div>
-                        <div class="card-meta">IAU Rudehen · 2023</div>
-                        <div class="card-desc">
-                            Selected as an active member of the scientific association. 
-                            Our association was later recognized as the <strong style="color:var(--pink);">top scientific association</strong>.
-                        </div>
-                        <div class="tags">
-                            <span>Leadership</span>
-                            <span>Academic</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title">🏛️ Active Member · IAU Rudehen Scientific Association</div>
+                              <div class="card-meta">IAU Rudehen · 2023</div>
+                              <div class="card-desc">
+                                  Selected as an active member of the scientific association.
+                                  Our association was later recognized as the <strong style="color:var(--pink);">top scientific association</strong>.
+                              </div>
+                              <div class="tags">
+                                  <span>Leadership</span>
+                                  <span>Academic</span>
+                              </div>
+                          </div>
 
-                    <div class="card">
-                        <div class="card-title">🍝 Spaghetti Contest 6 — Top 10 Team</div>
-                        <div class="card-meta">Iran · 2024</div>
-                        <div class="card-desc">
-                            Competed in the national Spaghetti Contest — a competition focused on 
-                            discovering and deciphering <strong style="color:var(--teal);">obfuscated code</strong>. 
-                            Our team successfully decoded complex algorithms and placed in the 
-                            <strong style="color:var(--pink);">Top 10</strong> teams nationally.
-                        </div>
-                        <div class="tags">
-                            <span>Competition</span>
-                            <span>Obfuscated Code</span>
-                            <span>Teamwork</span>
-                            <span>Top 10</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title">🍝 Spaghetti Contest 6 · Top 10 Team</div>
+                              <div class="card-meta">Iran · 2024</div>
+                              <div class="card-desc">
+                                  Competed in the national Spaghetti Contest; a competition focused on
+                                  discovering and deciphering <strong style="color:var(--teal);">obfuscated code</strong>.
+                                  Our team successfully decoded complex algorithms and placed in the
+                                  <strong style="color:var(--pink);">Top 10</strong> teams nationally.
+                              </div>
+                              <div class="tags">
+                                  <span>Competition</span>
+                                  <span>Obfuscated Code</span>
+                                  <span>Teamwork</span>
+                                  <span>Top 10</span>
+                              </div>
+                          </div>
 
-                    <div class="code-block">
-                        <span class="comment">// Achievements I'm chasing next</span><br>
-                        <span class="keyword">const</span> nextGoals = [<br>
-                        &nbsp;&nbsp;<span class="string">"🎯 Master's in Autonomous Systems"</span>,<br>
-                        &nbsp;&nbsp;<span class="string">"📖 Finish translating AI book"</span>,<br>
-                        &nbsp;&nbsp;<span class="string">"🚀 Launch NiBepeu"</span><br>
-                        ];
-                    </div>
-                `,
+
+                      `,
 
           articles: `
-                    <h1>📝 Articles</h1>
-                    <div class="subtitle">Research and technical writing</div>
+                          <h1>📝 Articles</h1>
+                          <div class="subtitle">Research and technical writing</div>
 
-                    <div class="card">
-                        <div class="card-title">"Transforming E-Commerce with AI: Success Stories of Innovative Businesses"</div>
-                        <div class="card-meta">2024 · Review Article</div>
-                        <div class="card-desc">
-                            Explores how AI is revolutionizing e-commerce through personalization, 
-                            recommendation systems, and operational efficiency.
-                        </div>
-                        <div class="tags">
-                            <span>Review</span>
-                            <span>AI</span>
-                            <span>E-Commerce</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title">"Transforming E-Commerce with AI: Success Stories of Innovative Businesses"</div>
+                              <div class="card-meta">2024 · Review Article</div>
+                              <div class="card-desc">
+                                  Explores how AI is revolutionizing e-commerce through personalization,
+                                  recommendation systems, and operational efficiency.
+                              </div>
+                              <div class="tags">
+                                  <span>Review</span>
+                                  <span>AI</span>
+                                  <span>E-Commerce</span>
+                              </div>
+                          </div>
 
-                    <div class="card">
-                        <div class="card-title">"Innovative Applications of Artificial Intelligence in Healthcare: From Disease Diagnosis to Personalized Care"</div>
-                        <div class="card-meta">2025 · Review Article</div>
-                        <div class="card-desc">
-                            A comprehensive review of AI applications in healthcare, covering diagnostic 
-                            systems, personalized medicine, and future trends.
-                        </div>
-                        <div class="tags">
-                            <span>Review</span>
-                            <span>Healthcare</span>
-                            <span>AI</span>
-                            <span>Diagnosis</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title">"Innovative Applications of Artificial Intelligence in Healthcare: From Disease Diagnosis to Personalized Care"</div>
+                              <div class="card-meta">2025 · Review Article</div>
+                              <div class="card-desc">
+                                  A comprehensive review of AI applications in healthcare, covering diagnostic
+                                  systems, personalized medicine, and future trends.
+                              </div>
+                              <div class="tags">
+                                  <span>Review</span>
+                                  <span>Healthcare</span>
+                                  <span>AI</span>
+                                  <span>Diagnosis</span>
+                              </div>
+                          </div>
 
-                    <div class="card">
-                        <div class="card-title">"The AI Revolution in Smartphones: How Devices Learn, Adapt, and Assist"</div>
-                        <div class="card-meta">2025 · Review Article</div>
-                        <div class="card-desc">
-                            Examines how AI is transforming smartphones through on-device learning, 
-                            adaptive assistants, and intelligent camera systems.
-                        </div>
-                        <div class="tags">
-                            <span>Review</span>
-                            <span>Mobile AI</span>
-                            <span>Edge Computing</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title">"The AI Revolution in Smartphones: How Devices Learn, Adapt, and Assist"</div>
+                              <div class="card-meta">2025 · Review Article</div>
+                              <div class="card-desc">
+                                  Examines how AI is transforming smartphones through on-device learning,
+                                  adaptive assistants, and intelligent camera systems.
+                              </div>
+                              <div class="tags">
+                                  <span>Review</span>
+                                  <span>Mobile AI</span>
+                                  <span>Edge Computing</span>
+                              </div>
+                          </div>
 
-                    <div class="code-block">
-                        <span class="comment">// My research stack</span><br>
-                        <span class="keyword">const</span> research = {<br>
-                        &nbsp;&nbsp;domains: [<span class="string">"AI"</span>, <span class="string">"Healthcare"</span>, <span class="string">"E-Commerce"</span>],<br>
-                        &nbsp;&nbsp;publications: <span class="string">"3 review articles"</span><br>
-                        };
-                    </div>
-                `,
+
+                      `,
 
           books: `
-                    <h1>📚 Books</h1>
-                    <div class="subtitle">Reading & translating</div>
+                          <h1>📚 Books</h1>
+                          <div class="subtitle">Reading & translating</div>
 
-                    <div class="card">
-                        <div class="card-title">📖 <strong>"Welcome to AI"</strong> (Translation in Progress)</div>
-                        <div class="card-meta">Original: Korean · Translating to Persian · 2026 · 40% done</div>
-                        <div class="card-desc">
-                            A beginner-friendly introduction to artificial intelligence concepts, 
-                            algorithms, and real-world applications. I'm translating it to make 
-                            AI accessible for Persian readers.
-                        </div>
-                        <div class="tags">
-                            <span>Translating</span>
-                            <span>AI Basics</span>
-                            <span>📝 40% done</span>
-                            <span>🇰🇷→🇮🇷</span>
-                        </div>
-                    </div>
+                          <div class="card">
+                              <div class="card-title">📖 <strong>"Welcome to AI"</strong> (Translation in Progress)</div>
+                              <div class="card-meta">Original: Korean · Translating to Persian · 2026 · 40% done</div>
+                              <div class="card-desc">
+                                  A beginner-friendly introduction to artificial intelligence concepts,
+                                  algorithms, and real-world applications. I'm translating it to make
+                                  AI accessible for Persian readers.
+                              </div>
+                              <div class="tags">
+                                  <span>Translating</span>
+                                  <span>AI Basics</span>
+                                  <span>📝 40% done</span>
+                                  <span>🇰🇷→🇮🇷</span>
+                              </div>
+                          </div>
 
-                    <div class="code-block">
-                        <span class="comment">// My reading philosophy</span><br>
-                        <span class="keyword">const</span> library = {<br>
-                        &nbsp;&nbsp;translating: <span class="string">"🇰🇷→🇮🇷 Welcome to AI"</span>,<br>
-                        &nbsp;&nbsp;progress: <span class="string">"40% 🚧"</span>,<br>
-                        &nbsp;&nbsp;next: <span class="string">"📚 Pattern Recognition & ML"</span><br>
-                        };
-                    </div>
-                `,
+
+                      `,
 
           contact: `
-                    <h1>📬 Contact</h1>
-                    <div class="subtitle">Let's connect and build something awesome</div>
+                          <h1>📬 Contact</h1>
+                          <div class="subtitle">Let's connect and build something awesome</div>
 
-                    <div class="contact-grid">
-                        <a href="#" class="contact-item" style="cursor:default;">
-                            <span class="emoji">📧</span>
-                            <div>
-                                <div class="label">Email</div>
-                                <div class="value">zahragh.cse@gmail.com</div>
-                            </div>
-                        </a>
-                        <a href="#" class="contact-item" style="cursor:default;">
-                            <span class="emoji">💼</span>
-                            <div>
-                                <div class="label">LinkedIn</div>
-                                <div class="value">linkedin.com/in/suraeim</div>
-                            </div>
-                        </a>
-                        <a href="#" class="contact-item" style="cursor:default;">
-                            <span class="emoji">🐙</span>
-                            <div>
-                                <div class="label">GitHub</div>
-                                <div class="value">github.com/suraeim</div>
-                            </div>
-                        </a>
-                        <a href="#" class="contact-item" style="cursor:default;">
-                            <span class="emoji">📱</span>
-                            <div>
-                                <div class="label">Telegram</div>
-                                <div class="value">@suraeim</div>
-                            </div>
-                        </a>
-                    </div>
+                          <div class="contact-grid">
+                              <a href="#" class="contact-item" style="cursor:default;">
+                                  <span class="emoji">📧</span>
+                                  <div>
+                                      <div class="label">Email</div>
+                                      <div class="value">zahragh.cse@gmail.com</div>
+                                  </div>
+                              </a>
+                              <a href="#" class="contact-item" style="cursor:default;">
+                                  <span class="emoji">💼</span>
+                                  <div>
+                                      <div class="label">LinkedIn</div>
+                                      <div class="value">linkedin.com/in/suraeim</div>
+                                  </div>
+                              </a>
+                              <a href="#" class="contact-item" style="cursor:default;">
+                                  <span class="emoji">🐙</span>
+                                  <div>
+                                      <div class="label">GitHub</div>
+                                      <div class="value">github.com/suraeim</div>
+                                  </div>
+                              </a>
+                          </div>
 
-                    <p style="margin-top:16px;">
-                        💬 I'm always open to research collaborations, tech talks, or just 
-                        a good chat about AI and autonomous systems. Reach out!
-                    </p>
+                          <p style="margin-top:16px;">
 
-                    <div class="code-block">
-                        <span class="comment">// Let's connect in code style</span><br>
-                        <span class="keyword">function</span> <span class="function">sayHello</span>() {<br>
-                        &nbsp;&nbsp;<span class="keyword">return</span> <span class="string">"👋 Hello from Zahra!"</span>;<br>
-                        }<br>
-                        <span class="comment">// Ping me anytime ✨</span>
-                    </div>
-                `,
+                          </p>
+
+
+                      `,
         };
 
         // ===== DOM refs =====
@@ -1272,6 +1284,33 @@
 
         let currentFile = "about";
 
+        // ===== CV Download Function =====
+        function downloadCV() {
+          // آدرس فایل PDF رو اینجا قرار بدید
+          const cvUrl = "Zahra_Ghorbani_CV.pdf"; // <-- مسیر فایل PDF خودتون رو وارد کنید
+
+          const link = document.createElement("a");
+          link.href = cvUrl;
+          link.download = "Zahra_Ghorbani_CV.pdf";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          // افکت بصری روی تب
+          const cvTab = document.getElementById("cvTab");
+          if (cvTab) {
+            cvTab.classList.add("downloading");
+            setTimeout(() => {
+              cvTab.classList.remove("downloading");
+            }, 500);
+          }
+        }
+
+        function previewCV() {
+          const cvUrl = "Zahra_Ghorbani_CV.pdf";
+          window.open(cvUrl, "_blank");
+        }
+
         // ===== Render content =====
         function renderContent(fileKey) {
           if (!data[fileKey]) return;
@@ -1279,6 +1318,16 @@
           contentEl.classList.remove("fade-in");
           void contentEl.offsetWidth; // reflow
           contentEl.classList.add("fade-in");
+
+          // Attach event listeners to dynamically created buttons
+          const downloadBtn = document.getElementById("downloadCvBtn");
+          if (downloadBtn) {
+            downloadBtn.addEventListener("click", downloadCV);
+          }
+          const previewBtn = document.getElementById("previewCvBtn");
+          if (previewBtn) {
+            previewBtn.addEventListener("click", previewCV);
+          }
         }
 
         // ===== Update active file & tabs =====
@@ -1303,10 +1352,10 @@
               education: "📄",
               skills: "📄",
               experience: "📄",
-              projects: "📄",
-              achievements: "🏆",
-              articles: "📝",
-              books: "📚",
+              languages: "📄",
+              achievements: "📄",
+              articles: "📄",
+              books: "📄",
               contact: "📧",
             };
             tab.innerHTML = `${icons[fileKey] || "📄"} ${fileKey}.md <span class="close-btn">✕</span>`;
@@ -1352,6 +1401,33 @@
             setActiveFile(file);
           });
         });
+
+        // ===== CV Tab click =====
+        const cvTab = document.getElementById("cvTab");
+        if (cvTab) {
+          cvTab.addEventListener("click", function (e) {
+            if (
+              e.target.classList.contains("close-btn") ||
+              e.target.id === "cvCloseBtn"
+            ) {
+              this.remove();
+              return;
+            }
+            downloadCV();
+          });
+        }
+
+        // ===== CV Sidebar click =====
+        const cvSidebarItem = document.getElementById("cvSidebarItem");
+        if (cvSidebarItem) {
+          cvSidebarItem.addEventListener("click", downloadCV);
+        }
+
+        // ===== CV Status bar click =====
+        const statusCvLink = document.getElementById("statusCvLink");
+        if (statusCvLink) {
+          statusCvLink.addEventListener("click", downloadCV);
+        }
 
         // ===== Theme toggle =====
         function toggleTheme() {
